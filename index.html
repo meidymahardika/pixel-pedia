@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dummy Project</title>
+  <meta name="description" content="Dummy project sederhana untuk uji layout dan konten." />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="Dummy Project" />
+  <meta property="og:description" content="Template HTML sederhana siap pakai." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>">
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111722;
+      --muted:#98a2b3;
+      --text:#e6eaf2;
+      --brand:#4f46e5;
+      --brand-2:#22c55e;
+      --ring:rgba(79,70,229,.35);
+      --border:#1f2a38;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,sans-serif;
+      background:linear-gradient(180deg,#0b0f14 0%, #0b0f14 60%, #0c1420 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    /* NAV */
+    .nav{position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.2) blur(8px);
+      background:rgba(11,15,20,.65); border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700}
+    .logo{width:28px; height:28px; display:grid; place-items:center; background:conic-gradient(from 180deg, var(--brand), var(--brand-2)); border-radius:8px}
+    .links{display:flex; gap:18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px;
+      border:1px solid var(--border); background:#0f1520; cursor:pointer; color:var(--text);
+      transition:.2s transform, .2s box-shadow, .2s border-color;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 24px -12px var(--ring); border-color:var(--ring)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),#7c4dff); border-color:transparent}
+    /* HERO */
+    .hero{padding:72px 0 40px; text-align:center}
+    .hero h1{font-size:clamp(28px, 5vw, 44px); line-height:1.1; margin:0 0 14px}
+    .hero p{color:var(--muted); margin:0 auto 24px; max-width:720px}
+    .hero .actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    /* GRID */
+    .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:16px; margin:34px 0 64px}
+    .card{
+      grid-column:span 12; background:linear-gradient(180deg, #0e1622, #0c121b);
+      border:1px solid var(--border); border-radius:16px; padding:18px;
+    }
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+    @media (min-width:700px){
+      .card{grid-column:span 4}
+    }
+    /* CONTENT */
+    .section{padding:30px 0}
+    .section h2{font-size:22px; margin:0 0 10px}
+    .kbd{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,"Liberation Mono",monospace;
+      background:#0c121b; border:1px solid var(--border); border-bottom-color:#0b0f14; padding:2px 6px; border-radius:6px
+    }
+    /* FOOTER */
+    footer{border-top:1px solid var(--border); color:#9aa4b2}
+    .foot{display:flex; gap:10px; align-items:center; justify-content:space-between; padding:18px 0; flex-wrap:wrap}
+    .muted{color:var(--muted)}
+    /* UTILS */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">★</div>
+        <span>Dummy Project</span>
+      </div>
+      <div class="links">
+        <a href="#fitur" class="btn">Fitur</a>
+        <a href="#panduan" class="btn">Panduan</a>
+        <a href="#kontak" class="btn primary">Mulai Sekarang</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero container" role="banner">
+    <h1>Template HTML Sederhana, <span class="sr-only">—</span> Cepat untuk Mulai</h1>
+    <p>Gunakan template ini sebagai titik awal. Edit judul, deskripsi, dan komponen sesuai kebutuhan—tanpa dependensi, tanpa ribet.</p>
+    <div class="actions">
+      <a class="btn primary" href="#fitur">Lihat Fitur</a>
+      <a class="btn" href="#panduan">Baca Panduan</a>
+    </div>
+  </header>
+
+  <!-- FITUR GRID -->
+  <main class="container">
+    <section id="fitur" class="section" aria-labelledby="fitur-title">
+      <h2 id="fitur-title">Fitur Utama</h2>
+      <p class="muted">Beberapa komponen dasar untuk memulai prototipe.</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Struktur Rapi</h3>
+          <p>Semantik HTML: <code class="kbd">&lt;header&gt;</code>, <code class="kbd">&lt;main&gt;</code>, <code class="kbd">&lt;section&gt;</code>, <code class="kbd">&lt;footer&gt;</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Desain Responsif</h3>
+          <p>Grid 12 kolom—otomatis 1 kolom di mobile, 3 kolom di layar lebar.</p>
+        </article>
+        <article class="card">
+          <h3>Gaya Minimal</h3>
+          <p>CSS ringan dengan variabel warna & efek halus agar enak dilihat.</p>
+        </article>
+        <article class="card">
+          <h3>CTA Siap Pakai</h3>
+          <p>Button dengan hover & ring sederhana untuk konversi cepat.</p>
+        </article>
+        <article class="card">
+          <h3>SEO Dasar</h3>
+          <p>Meta title, description, dan Open Graph sudah disiapkan.</p>
+        </article>
+        <article class="card">
+          <h3>Ikon Favicon</h3>
+          <p>Pakai emoji inline; bisa diganti ke file PNG/SVG kapan saja.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANDUAN -->
+    <section id="panduan" class="section" aria-labelledby="panduan-title">
+      <h2 id="panduan-title">Panduan Singkat</h2>
+      <ol>
+        <li>Ganti teks pada <span class="kbd">&lt;title&gt;</span> & meta description.</li>
+        <li>Ubah warna di variabel CSS pada <span class="kbd">:root</span> bila perlu.</li>
+        <li>Tambahkan section baru dengan class <span class="kbd">.section</span> atau card di <span class="kbd">.grid</span>.</li>
+        <li>Optimasi gambar (webp/avif) dan gunakan atribut <span class="kbd">alt</span> yang deskriptif.</li>
+      </ol>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section" aria-labelledby="kontak-title">
+      <h2 id="kontak-title">Kontak</h2>
+      <p class="muted">Placeholder saja: ubah ke form backend Anda nanti.</p>
+      <form onsubmit="event.preventDefault(); alert('Form dummy terkirim!');" aria-label="Form kontak">
+        <div style="display:grid; gap:12px; max-width:520px">
+          <input required placeholder="Nama" aria-label="Nama"
+                 style="padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0f1520;color:var(--text)">
+          <input type="email" required placeholder="Email" aria-label="Email"
+                 style="padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0f1520;color:var(--text)">
+          <textarea rows="4" required placeholder="Pesan" aria-label="Pesan"
+                    style="padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0f1520;color:var(--text)"></textarea>
+          <button class="btn primary" type="submit">Kirim</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot">
+      <small>© <span id="year"></span> Dummy Project</small>
+      <small class="muted">Dibuat dengan HTML + CSS murni.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun dinamis di footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
